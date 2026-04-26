@@ -80,6 +80,7 @@ function resetForm() {
   document.querySelector('#f-category button[data-value="打版"]').classList.add('active');
   document.getElementById('photo-preview').hidden = true;
   document.querySelector('.btn-photo').style.display = 'block';
+  document.getElementById('delete-section').hidden = true;
   renderSteps();
 }
 
@@ -106,6 +107,8 @@ function openEdit(id) {
     document.getElementById('photo-preview').hidden = true;
     document.querySelector('.btn-photo').style.display = 'block';
   }
+
+  document.getElementById('delete-section').hidden = false;
 
   renderSteps();
   showPage('page-form');
@@ -322,6 +325,20 @@ function escapeHtml(text) {
   div.textContent = text;
   return div.innerHTML;
 }
+
+// ============ 删除款式 ============
+
+document.getElementById('btn-delete-style').addEventListener('click', () => {
+  if (!editingId) return;
+  const s = styles.find(x => x.id === editingId);
+  if (!s) return;
+  if (!confirm(`确定要删除「${s.styleId}」吗？此操作不可恢复。`)) return;
+
+  styles = styles.filter(x => x.id !== editingId);
+  saveData();
+  showPage('page-list');
+  renderList();
+});
 
 // ============ 事件绑定 ============
 
