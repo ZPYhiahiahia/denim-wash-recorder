@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>牛仔洗水记录</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- 首页：款式列表 -->
+    <div id="page-list" class="page active">
+      <header>
+        <h1>洗水记录</h1>
+        <button id="btn-export" class="btn-secondary">导出</button>
+      </header>
+      <div class="stats" id="stats-bar">
+        <span>今日: <b id="stat-today">0</b></span>
+        <span>总计: <b id="stat-total">0</b></span>
+      </div>
+      <div id="style-list" class="list"></div>
+      <button id="btn-add" class="fab">+</button>
+    </div>
+
+    <!-- 录入页 -->
+    <div id="page-form" class="page">
+      <header>
+        <button id="btn-back" class="btn-back">←</button>
+        <h1 id="form-title">新款式</h1>
+        <button id="btn-save" class="btn-primary">保存</button>
+      </header>
+
+      <div class="form-scroll">
+        <!-- 基本信息 -->
+        <section class="card">
+          <h2>基本信息</h2>
+          <div class="field">
+            <label>款式编号 *</label>
+            <input type="text" id="f-style-id" placeholder="如: KP2867-36W">
+          </div>
+          <div class="field">
+            <label>品类</label>
+            <div class="segmented" id="f-category">
+              <button class="active" data-value="打版">打版</button>
+              <button data-value="大货">大货</button>
+            </div>
+          </div>
+          <div class="field">
+            <label>成分</label>
+            <input type="text" id="f-composition" placeholder="如: 72%棉,23%涤纶,2%氨纶">
+          </div>
+        </section>
+
+        <!-- 拍照 -->
+        <section class="card">
+          <h2>款式图片</h2>
+          <div class="photo-area" id="photo-area">
+            <input type="file" id="f-photo" accept="image/*" capture="environment" hidden>
+            <button class="btn-photo" onclick="document.getElementById('f-photo').click()">
+              📷 拍照
+            </button>
+            <img id="photo-preview" class="photo-preview" hidden>
+          </div>
+        </section>
+
+        <!-- 工艺步骤 -->
+        <section class="card">
+          <div class="step-header">
+            <h2>工艺步骤</h2>
+            <button id="btn-add-step" class="btn-small">+ 添加</button>
+          </div>
+          <div id="steps-list"></div>
+        </section>
+      </div>
+    </div>
+
+    <!-- 导出页 -->
+    <div id="page-export" class="page">
+      <header>
+        <button id="btn-back-export" class="btn-back">←</button>
+        <h1>导出数据</h1>
+      </header>
+      <div class="form-scroll">
+        <section class="card">
+          <p class="hint">选择要导出的款式，生成 JSON 文件后可通过 AirDrop / 微信 / 邮件发送到电脑。</p>
+          <div id="export-list" class="list"></div>
+          <button id="btn-do-export" class="btn-primary btn-block">导出选中款式</button>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
